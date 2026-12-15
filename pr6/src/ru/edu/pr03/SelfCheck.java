@@ -7,12 +7,6 @@ import java.nio.file.Paths;
 import java.util.List;
 import java.util.Scanner;
 
-/**
- * Единственная точка входа и тестовый раннер для ApprovalRouter.
- *
- * Режим 1: unit-проверки в коде. Режим 2: data-driven из data/sample.csv.
- * Режим 3 (по ключу --interactive): ввод заявок с консоли, как на защите.
- */
 public class SelfCheck {
     private static final String SAMPLE_FILE = "data/sample.csv";
     private static final String SAMPLE_HEADER = "amount;urgent;risk;personal;expected";
@@ -33,8 +27,6 @@ public class SelfCheck {
         }
     }
 
-    // ---------- режим 1: unit-проверки ----------
-
     private static void runUnitChecks() {
         checkIntersections();
         checkBasics();
@@ -45,7 +37,6 @@ public class SelfCheck {
         checkVariantPartB();
     }
 
-    // route, пересечения правил (раздел 3.2): какое правило сильнее
     private static void checkIntersections() {
         expectRoute("unit/1 personal приоритетнее urgent", 10_000, true, RiskLevel.LOW, true, ApprovalRoute.SECURITY_REVIEW);
         expectRoute("unit/2 HIGH приоритетнее urgent", 10_000, true, RiskLevel.HIGH, false, ApprovalRoute.DIRECTOR_REVIEW);
@@ -53,7 +44,6 @@ public class SelfCheck {
         expectRoute("unit/4 сумма приоритетнее urgent", 600_000, true, RiskLevel.LOW, false, ApprovalRoute.FINANCE_REVIEW);
     }
 
-    // route, по одному типовому случаю на каждый маршрут
     private static void checkBasics() {
         expectRoute("unit/5 FAST_TRACK", 10_000, true, RiskLevel.LOW, false, ApprovalRoute.FAST_TRACK);
         expectRoute("unit/6 FINANCE_REVIEW на границе 500000", 500_000, false, RiskLevel.LOW, false, ApprovalRoute.FINANCE_REVIEW);
@@ -62,34 +52,29 @@ public class SelfCheck {
         expectRoute("unit/9 SECURITY_REVIEW", 10_000, false, RiskLevel.LOW, true, ApprovalRoute.SECURITY_REVIEW);
     }
 
-    // route, граница FINANCE_LIMIT: 499999 / 500000 / 500001
     private static void checkBoundaries() {
         expectRoute("unit/10 499999 срочная => FAST_TRACK", 499_999, true, RiskLevel.LOW, false, ApprovalRoute.FAST_TRACK);
         expectRoute("unit/11 500001 => FINANCE_REVIEW", 500_001, false, RiskLevel.LOW, false, ApprovalRoute.FINANCE_REVIEW);
         expectRoute("unit/11b 500000 срочная => FINANCE_REVIEW", 500_000, true, RiskLevel.LOW, false, ApprovalRoute.FINANCE_REVIEW);
     }
 
-    // route, защитные условия (раздел 3.4), проверяем и тип, и текст сообщения
     private static void checkGuards() {
         expectError("unit/12 amount < 0", -1, true, RiskLevel.LOW, false, "Ошибка: amount must be >= 0, got -1");
         expectError("unit/13 risk == null", 10_000, true, null, false, "Ошибка: risk is null");
     }
 
-    // route, дополнительные проверки из раздела 8.5
     private static void checkExtras() {
         expectRoute("unit/14 amount = 0 => STANDARD", 0, false, RiskLevel.LOW, false, ApprovalRoute.STANDARD);
         expectRoute("unit/15 MEDIUM + urgent < лимита", 10_000, true, RiskLevel.MEDIUM, false, ApprovalRoute.FAST_TRACK);
         expectRoute("unit/16 все признаки сразу => R1", 700_000, true, RiskLevel.HIGH, true, ApprovalRoute.SECURITY_REVIEW);
     }
 
-    // вариант 13, часть А: R3 проверяется раньше R2
     private static void checkVariantPartA() {
         expectRoute("var13-A/1 HIGH + 600000 => FINANCE_REVIEW", 600_000, false, RiskLevel.HIGH, false, ApprovalRoute.FINANCE_REVIEW);
         expectRoute("var13-A/2 HIGH + ровно 500000 => FINANCE_REVIEW", 500_000, false, RiskLevel.HIGH, false, ApprovalRoute.FINANCE_REVIEW);
         expectRoute("var13-A/3 HIGH + 499999 => DIRECTOR_REVIEW", 499_999, false, RiskLevel.HIGH, false, ApprovalRoute.DIRECTOR_REVIEW);
     }
 
-    // вариант 13, часть Б: addPriorityScore
     private static void checkVariantPartB() {
         ApprovalRouter router = new ApprovalRouter();
         expectInt("var13-B/1 250000 LOW => 2", 2, router.addPriorityScore(250_000, RiskLevel.LOW));
@@ -131,8 +116,6 @@ public class SelfCheck {
         }
         System.out.println((ok ? "PASS " : "FAIL ") + name + (ok ? "" : ": " + detail));
     }
-
-    // ---------- режим 2: data-driven ----------
 
     private static void runDataDriven() {
         List<String> lines = readSample();
@@ -179,7 +162,6 @@ public class SelfCheck {
         return line.isEmpty() || line.startsWith("#") || line.equals(SAMPLE_HEADER);
     }
 
-    /** Возвращает null, если строка файла прошла, иначе причину провала. */
     private static String checkDataLine(String line) {
         String[] parts = line.split(";", -1);
         if (parts.length != 5) {
@@ -203,8 +185,6 @@ public class SelfCheck {
             return expected.equals(ERROR_MARK) ? null : "неожиданное исключение: " + e.getMessage();
         }
     }
-
-    // ---------- режим 3: интерактивный ----------
 
     private static void runInteractive() {
         System.out.println("Введите заявку: amount;urgent;risk;personal (exit или пустая строка - выход)");
@@ -230,8 +210,6 @@ public class SelfCheck {
             return e.getMessage();
         }
     }
-
-    // ---------- разбор строки заявки (первые 4 значения) ----------
 
     private static final class Request {
         final long amount;
@@ -262,7 +240,7 @@ public class SelfCheck {
             }
         }
 
-        // Boolean.parseBoolean принимает любой мусор как false, поэтому проверяем строго
+        // Boolean.parseBoolean вернёт false и для опечатки.
         private static boolean parseFlag(String name, String text) {
             if (text.equals("true")) {
                 return true;
@@ -273,7 +251,6 @@ public class SelfCheck {
             throw new IllegalArgumentException("Ошибка: " + name + " должно быть true или false, получено \"" + text + "\"");
         }
 
-        // слово null в файле означает «риск не передан», его отловит защитное условие route
         private static RiskLevel parseRisk(String text) {
             if (text.equals("null")) {
                 return null;

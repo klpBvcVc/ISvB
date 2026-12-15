@@ -2,14 +2,6 @@ package ru.edu.pr02;
 
 import java.util.Arrays;
 
-/**
- * Обработка строки табеля одного сотрудника за рабочую неделю (практическая работа №5).
- * Класс без состояния: все методы public static и без ввода-вывода.
- *
- * Вариант 13. Часть А: parseHours игнорирует пустые значения на концах строки,
- * поэтому завершающая (и начальная) точка с запятой допускается.
- * Часть Б: addMinWorkday возвращает самый короткий отработанный день.
- */
 public class TimesheetAnalyzer {
     private static final int DAYS_IN_WEEK = 5;
     private static final int MIN_HOURS = 0;
@@ -19,14 +11,10 @@ public class TimesheetAnalyzer {
     private static final String SEPARATOR = ";";
     private static final String HOURS_FORMAT = "^(0|[1-9][0-9]*)$";
 
-    /**
-     * Единственная точка валидации строкового ввода (правила R1-R9).
-     * Fail-fast: первая найденная ошибка прекращает разбор.
-     */
     public static int[] parseHours(String line) {
         String[] parts = line == null ? new String[0] : trimEmptyEnds(line.split(SEPARATOR, -1));
         if (parts.length != DAYS_IN_WEEK) {
-            throw new IllegalArgumentException("Ошибка: структура – ожидалось " + DAYS_IN_WEEK
+            throw new IllegalArgumentException("Ошибка: структура - ожидалось " + DAYS_IN_WEEK
                     + " значений, получено " + parts.length);
         }
         int[] result = new int[DAYS_IN_WEEK];
@@ -65,10 +53,6 @@ public class TimesheetAnalyzer {
         return Math.max(0, total(hours) - WEEKLY_NORM_HOURS);
     }
 
-    /**
-     * Часть Б варианта 13: минимальное ненулевое значение (самый короткий рабочий день).
-     * Дни с нулём считаются выходными и не участвуют. Если все нули, возвращает 0.
-     */
     public static int addMinWorkday(int[] hours) {
         requireWeek(hours);
         int min = 0;
@@ -80,9 +64,6 @@ public class TimesheetAnalyzer {
         return min;
     }
 
-    // --- вспомогательные методы ---
-
-    // Часть А варианта 13: пустые элементы в начале и в конце не считаются значениями
     private static String[] trimEmptyEnds(String[] parts) {
         int from = 0;
         int to = parts.length;
@@ -97,7 +78,7 @@ public class TimesheetAnalyzer {
 
     private static int parseValue(String text, int position) {
         if (!text.matches(HOURS_FORMAT)) {
-            throw new IllegalArgumentException("Ошибка: позиция " + position + " – " + describeBadFormat(text));
+            throw new IllegalArgumentException("Ошибка: позиция " + position + " - " + describeBadFormat(text));
         }
         int value;
         try {
@@ -122,11 +103,10 @@ public class TimesheetAnalyzer {
     }
 
     private static String rangeMessage(int position, String text) {
-        return "Ошибка: позиция " + position + " – значение " + text
+        return "Ошибка: позиция " + position + " - значение " + text
                 + " вне диапазона [" + MIN_HOURS + ", " + MAX_HOURS + "]";
     }
 
-    // Программный контракт, а не проверка пользовательского ввода
     private static void requireWeek(int[] hours) {
         if (hours == null) {
             throw new IllegalArgumentException("hours is null");

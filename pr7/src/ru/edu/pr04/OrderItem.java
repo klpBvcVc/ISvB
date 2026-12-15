@@ -16,7 +16,7 @@ public final class OrderItem {
 
     private void setQuantity(int value) {
         if (value < 1 || value > MAX_QUANTITY)
-            throw new IllegalArgumentException("Количество вне диапазона 1–" + MAX_QUANTITY);
+            throw new IllegalArgumentException("Количество вне диапазона 1-" + MAX_QUANTITY);
         quantity = value;
     }
 

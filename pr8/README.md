@@ -22,9 +22,9 @@ java "-Dfile.encoding=UTF-8" -cp out ru.edu.pr05.BusinessTripService data/demo.c
 | Исходное состояние | Команда | Новое состояние | Дополнительное условие |
 |---|---|---|---|
 | DRAFT | submit | SUBMITTED | Код и даты проверены при создании |
-| SUBMITTED | approve | APPROVED | — |
+| SUBMITTED | approve | APPROVED | - |
 | SUBMITTED | reject | REJECTED | От 10 символов после удаления крайних пробелов |
-| DRAFT, SUBMITTED, APPROVED | cancel | CANCELLED | — |
+| DRAFT, SUBMITTED, APPROVED | cancel | CANCELLED | - |
 | APPROVED | complete | COMPLETED | Текущая дата строго позже окончания |
 
 Из `REJECTED`, `CANCELLED` и `COMPLETED` нет исходящих переходов. Тест перебирает все 30 сочетаний шести состояний и пяти команд.
@@ -36,8 +36,8 @@ java "-Dfile.encoding=UTF-8" -cp out ru.edu.pr05.BusinessTripService data/demo.c
 | Ввод или действие | Результат проверки |
 |---|---|
 | Начало и конец совпадают | Допускается, один день |
-| 10 октября — 13 ноября 2026 года | Допускается, 35 дней |
-| 10 октября — 14 ноября 2026 года | Отказ, 36 дней |
+| 10 октября - 13 ноября 2026 года | Допускается, 35 дней |
+| 10 октября - 14 ноября 2026 года | Отказ, 36 дней |
 | Дата 30 февраля | Ошибка формата календарной даты |
 | Причина из 9 символов | Отказ, статус SUBMITTED сохранён |
 | Причина из 10 символов | Переход в REJECTED |

@@ -9,12 +9,6 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Scanner;
 
-/**
- * Единственная точка входа и тестовый раннер для TimesheetAnalyzer.
- *
- * Режим 1: unit-проверки в коде. Режим 2: data-driven из data/sample.csv.
- * Режим 3 (ключ --interactive): ввод строк табеля с консоли, как на защите.
- */
 public class SelfCheck {
     private static final String SAMPLE_FILE = "data/sample.csv";
     private static final double EPS = 1e-9;
@@ -34,8 +28,6 @@ public class SelfCheck {
         }
     }
 
-    // ---------- режим 1: unit-проверки ----------
-
     private static void runUnitChecks() {
         checkParseHours();
         checkTotal();
@@ -47,7 +39,6 @@ public class SelfCheck {
         checkVariantPartB();
     }
 
-    // parseHours: структура, формат, диапазон
     private static void checkParseHours() {
         expectArray("unit/1 parseHours корректная строка", "8;9;10;8;8", new int[]{8, 9, 10, 8, 8});
         expectError("unit/2 parseHours пустая строка", "", "Ошибка: структура");
@@ -63,35 +54,30 @@ public class SelfCheck {
         expectError("unit/7f parseHours null", null, "Ошибка: структура");
     }
 
-    // total: типовое значение и границы диапазона
     private static void checkTotal() {
         expectInt("unit/8 total типовое", 43, TimesheetAnalyzer.total(new int[]{8, 9, 10, 8, 8}));
         expectInt("unit/9 total нижняя граница", 0, TimesheetAnalyzer.total(new int[]{0, 0, 0, 0, 0}));
         expectInt("unit/10 total верхняя граница", 80, TimesheetAnalyzer.total(new int[]{16, 16, 16, 16, 16}));
     }
 
-    // average: округление до двух знаков
     private static void checkAverage() {
         expectDouble("unit/11 average типовое", 8.6, TimesheetAnalyzer.average(new int[]{8, 9, 10, 8, 8}));
         expectDouble("unit/12 average целое", 8.0, TimesheetAnalyzer.average(new int[]{8, 8, 8, 8, 8}));
         expectDouble("unit/13 average дробное", 7.8, TimesheetAnalyzer.average(new int[]{7, 8, 9, 8, 7}));
     }
 
-    // overtimeDays: строго больше 8
     private static void checkOvertimeDays() {
         expectInt("unit/14 overtimeDays нет переработки", 0, TimesheetAnalyzer.overtimeDays(new int[]{8, 8, 8, 8, 8}));
         expectInt("unit/15 overtimeDays два дня", 2, TimesheetAnalyzer.overtimeDays(new int[]{9, 8, 7, 10, 8}));
         expectInt("unit/16 overtimeDays граница 8", 1, TimesheetAnalyzer.overtimeDays(new int[]{8, 9, 8, 8, 8}));
     }
 
-    // weeklyOvertime: max(0, sum - 40)
     private static void checkWeeklyOvertime() {
         expectInt("unit/17 weeklyOvertime сумма 40", 0, TimesheetAnalyzer.weeklyOvertime(new int[]{8, 8, 8, 8, 8}));
         expectInt("unit/18 weeklyOvertime сумма 50", 10, TimesheetAnalyzer.weeklyOvertime(new int[]{10, 10, 10, 10, 10}));
         expectInt("unit/19 weeklyOvertime сумма меньше 40", 0, TimesheetAnalyzer.weeklyOvertime(new int[]{6, 6, 6, 6, 6}));
     }
 
-    // защитные условия методов вычислений (программные контракты)
     private static void checkGuards() {
         expectGuard("unit/20 total(null)", "total", null, "hours is null");
         expectGuard("unit/21 average длина 4", "average", new int[]{8, 8, 8, 8}, "hours length must be 5, got 4");
@@ -99,7 +85,6 @@ public class SelfCheck {
         expectGuard("unit/23 weeklyOvertime длина 6", "weeklyOvertime", new int[6], "hours length must be 5, got 6");
     }
 
-    // вариант 13, часть А: пустые значения на концах строки игнорируются
     private static void checkVariantPartA() {
         expectArray("var13-A/1 завершающая ; допускается", "8;8;8;8;8;", new int[]{8, 8, 8, 8, 8});
         expectArray("var13-A/2 начальная ; допускается", ";9;8;7;10;8", new int[]{9, 8, 7, 10, 8});
@@ -107,7 +92,6 @@ public class SelfCheck {
         expectError("var13-A/4 после обрезки четыре значения", "8;8;8;8;;", "Ошибка: структура");
     }
 
-    // вариант 13, часть Б: addMinWorkday
     private static void checkVariantPartB() {
         expectInt("var13-B/1 min среди ненулевых", 6, TimesheetAnalyzer.addMinWorkday(new int[]{8, 0, 6, 9, 7}));
         expectInt("var13-B/2 все нули", 0, TimesheetAnalyzer.addMinWorkday(new int[]{0, 0, 0, 0, 0}));
@@ -181,8 +165,6 @@ public class SelfCheck {
         System.out.println((ok ? "PASS " : "FAIL ") + name + (ok ? "" : ": " + detail));
     }
 
-    // ---------- режим 2: data-driven ----------
-
     private static void runDataDriven() {
         List<String> lines = readSample();
         if (lines == null) {
@@ -224,7 +206,6 @@ public class SelfCheck {
         return false;
     }
 
-    /** Формат строки: вход|ожидание|комментарий. Возвращает null, если проверка прошла. */
     private static String checkDataLine(String line) {
         String[] parts = line.split("\\|", -1);
         if (parts.length != 3) {
@@ -260,8 +241,6 @@ public class SelfCheck {
         return message.startsWith(prefix) ? null : "ожидалось \"" + what + "\", сообщение: " + message;
     }
 
-    // ---------- режим 3: интерактивный ----------
-
     private static void runInteractive() {
         System.out.println("Введите строку табеля, например 8;9;10;8;8 (exit или пустая строка - выход)");
         Scanner in = new Scanner(System.in);
@@ -282,7 +261,6 @@ public class SelfCheck {
         }
     }
 
-    // итоговый отчёт: сумма, среднее (2 знака), дни с переработкой, недельная переработка
     private static String formatReport(int[] hours) {
         return "Сумма: " + TimesheetAnalyzer.total(hours) + "\n"
                 + "Среднее: " + String.format(Locale.US, "%.2f", TimesheetAnalyzer.average(hours)) + "\n"

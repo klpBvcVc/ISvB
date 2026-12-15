@@ -65,7 +65,7 @@ public final class BusinessTripService {
                 BusinessTrip trip = service.applyRow(rows.get(i));
                 System.out.println(trip.getId() + " → " + trip.getStatus());
             } catch (IllegalArgumentException | IllegalStateException | DateTimeParseException ex) {
-                System.out.println("Строка " + (i + 1) + " пропущена — " + ex.getMessage());
+                System.out.println("Строка " + (i + 1) + " пропущена - " + ex.getMessage());
             }
         }
     }

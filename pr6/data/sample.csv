@@ -1,4 +1,4 @@
-# Расширенный sample.csv – контрольные значения
+# Расширенный sample.csv - контрольные значения
 # Формат: amount;urgent;risk;personal;expected
 # Вариант 13: R3 (сумма) проверяется раньше R2 (HIGH), поэтому HIGH + сумма >= 500000 -> FINANCE_REVIEW
 amount;urgent;risk;personal;expected

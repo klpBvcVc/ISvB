@@ -1,12 +1,5 @@
 package ru.edu.pr03;
 
-/**
- * Маршрутизация служебной заявки (практическая работа №6).
- *
- * Порядок проверок, вариант 13: R1 (персональные данные) => R3 (сумма)
- * => R2 (риск HIGH) => R4 (срочная заявка) => R5 (стандарт).
- * В базовом задании R2 стоял перед R3, в варианте 13 они поменяны местами.
- */
 public class ApprovalRouter {
     public static final long FINANCE_LIMIT = 500_000L;
 
@@ -30,10 +23,6 @@ public class ApprovalRouter {
         return ApprovalRoute.STANDARD;
     }
 
-    /**
-     * Часть Б варианта 13: числовой приоритет заявки для сортировки очереди.
-     * amount / 100000 плюс 10, если риск HIGH. Чем больше, тем раньше обработка.
-     */
     public int addPriorityScore(long amount, RiskLevel risk) {
         checkArguments(amount, risk);
         int score = Math.toIntExact(amount / PRIORITY_AMOUNT_STEP);

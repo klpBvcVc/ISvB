@@ -31,7 +31,6 @@ public final class BusinessTrip {
 
     public void submit() {
         require(TripStatus.DRAFT);
-        // Обязательные поля проверены в конструкторе и объявлены final.
         status = TripStatus.SUBMITTED;
     }
 

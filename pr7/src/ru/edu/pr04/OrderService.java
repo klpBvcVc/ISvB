@@ -28,7 +28,7 @@ public final class OrderService {
             try {
                 service.addRow(order, rows.get(i));
             } catch (IllegalArgumentException ex) {
-                System.out.println("Строка " + (i + 1) + " пропущена — " + ex.getMessage());
+                System.out.println("Строка " + (i + 1) + " пропущена - " + ex.getMessage());
             }
         }
         if (order.getItems().isEmpty()) {

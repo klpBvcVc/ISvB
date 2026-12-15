@@ -19,7 +19,7 @@ public final class SelfCheck {
             check(label, true);
             return;
         }
-        throw new AssertionError(label + " — ожидалось исключение " + type.getSimpleName());
+        throw new AssertionError(label + " - ожидалось исключение " + type.getSimpleName());
     }
 
     public static void main(String[] args) {

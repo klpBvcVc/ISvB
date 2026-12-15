@@ -1,0 +1,46 @@
+PASS base/1 2 * 100 = 200
+PASS base/2 (200 - 10%) + 20% НДС = 216
+PASS typical/1 12 x 2490.50, скидка 5%, НДС 20% = 34070.04
+PASS typical/2 isValid(12; 2490.50; 5)
+PASS qty/1 1 допустимо
+PASS qty/2 10000 допустимо
+PASS qty/3 0 недопустимо
+PASS qty/4 10001 недопустимо
+PASS qty/5 -5 недопустимо
+PASS price/1 0.01 допустимо
+PASS price/2 0 недопустимо
+PASS price/3 -20 недопустимо
+PASS price/4 5000000 допустимо
+PASS price/5 5000000.01 недопустимо
+PASS discount/1 0 допустимо
+PASS discount/2 30 допустимо
+PASS discount/3 30.01 недопустимо
+PASS discount/4 -0.01 недопустимо
+PASS discount/5 NaN недопустимо
+PASS input/1 пустое количество
+PASS input/2 количество abc
+PASS input/3 дробное количество
+PASS input/4 пустая цена
+PASS input/5 цена 12x
+PASS input/6 NaN как цена
+PASS repeat/1 повторный расчёт даёт то же
+PASS repeat/2 запятая как разделитель
+PASS variant/1 ровно на пороге бесплатно
+PASS variant/2 на копейку ниже порога платно
+PASS data/1
+PASS data/2
+PASS data/3
+PASS data/4
+PASS data/5
+PASS data/6
+PASS data/7
+PASS data/8
+PASS data/9
+PASS data/10
+PASS data/11
+PASS data/12
+PASS data/13
+PASS data/14
+PASS data/15
+PASS
+Итого: 44/44

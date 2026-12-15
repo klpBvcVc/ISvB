@@ -1,0 +1,50 @@
+PASS unit/1 personal приоритетнее urgent
+PASS unit/2 HIGH приоритетнее urgent
+PASS unit/3 personal приоритетнее HIGH
+PASS unit/4 сумма приоритетнее urgent
+PASS unit/5 FAST_TRACK
+PASS unit/6 FINANCE_REVIEW на границе 500000
+PASS unit/7 STANDARD
+PASS unit/8 MEDIUM не активирует R2
+PASS unit/9 SECURITY_REVIEW
+PASS unit/10 499999 срочная => FAST_TRACK
+PASS unit/11 500001 => FINANCE_REVIEW
+PASS unit/11b 500000 срочная => FINANCE_REVIEW
+PASS unit/12 amount < 0
+PASS unit/13 risk == null
+PASS unit/14 amount = 0 => STANDARD
+PASS unit/15 MEDIUM + urgent < лимита
+PASS unit/16 все признаки сразу => R1
+PASS var13-A/1 HIGH + 600000 => FINANCE_REVIEW
+PASS var13-A/2 HIGH + ровно 500000 => FINANCE_REVIEW
+PASS var13-A/3 HIGH + 499999 => DIRECTOR_REVIEW
+PASS var13-B/1 250000 LOW => 2
+PASS var13-B/2 250000 HIGH => 12
+PASS var13-B/3 99999 LOW => 0
+PASS var13-B/4 0 HIGH => 10
+PASS data/1
+PASS data/2
+PASS data/3
+PASS data/4
+PASS data/5
+PASS data/6
+PASS data/7
+PASS data/8
+PASS data/9
+PASS data/10
+PASS data/11
+PASS data/12
+PASS data/13
+PASS data/14
+PASS data/15
+PASS data/16
+PASS data/17
+PASS data/18
+PASS data/19
+PASS data/20
+PASS data/21
+PASS data/22
+PASS data/23
+PASS data/24
+Data-driven: 24/24 passed
+Итого: 48/48 проверок пройдено

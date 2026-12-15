@@ -1,0 +1,18 @@
+# Контрольные значения. Формат: quantity;unitPrice;discountPercent;expected
+# expected: OK:<итог с НДС 20%> или ERROR
+quantity;unitPrice;discountPercent;expected
+12;2490.50;5;OK:34070.04
+100;150.00;0;OK:18000.00
+2;100;10;OK:216.00
+7;19.99;15;OK:142.73
+1;100;30;OK:84.00
+10000;5000000;0;OK:60000000000.00
+0;1000;10;ERROR
+10001;100;0;ERROR
+5;-20;5;ERROR
+5;0;5;ERROR
+3;999.99;35;ERROR
+3;999.99;-1;ERROR
+abc;100;5;ERROR
+5;;5;ERROR
+5;12x;5;ERROR

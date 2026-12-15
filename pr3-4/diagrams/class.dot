@@ -1,0 +1,8 @@
+digraph C {
+graph [rankdir=TB, bgcolor="white", pad=0.3, nodesep=0.5, ranksep=0.6];
+node [shape=record, style="filled", fontname="Sans", fontsize=12, color="#2F5597", fillcolor="#F7FBFF"];
+edge [fontname="Sans", fontsize=11, color="#555555"];
+s [label="{SelfCheck|+ main(String[]) void\l- runDataDriven() void\l}"];
+a [label="{OrderCalculator|- VAT_RATE : double = 20.0\l- MAX_QUANTITY : int = 10000\l- MAX_UNIT_PRICE : double = 5000000\l- MAX_DISCOUNT_PERCENT : double = 30\l+ FREE_HANDLING_THRESHOLD : double = 35000\l|+ main(String[]) void\l+ describeError(int, double, double) String\l+ isValid(int, double, double) boolean\l+ calculateBase(int, double) double\l+ applyDiscount(double, double) double\l+ calculateVat(double, double) double\l+ calculateTotal(int, double, double, double) double\l+ calculateHandlingFee(double) double\l+ parseQuantity(String) int\l+ parseNumber(String, String) double\l- roundToKopecks(double) double\l}", fillcolor="#E2F0D9", color="#548235"];
+s -> a [label="uses", style=dashed, arrowhead=open];
+}

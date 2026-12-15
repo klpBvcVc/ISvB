@@ -1,0 +1,58 @@
+PASS unit/1 parseHours корректная строка
+PASS unit/2 parseHours пустая строка
+PASS unit/3 parseHours 17 вне диапазона
+PASS unit/4 parseHours не число
+PASS unit/5 parseHours 4 значения
+PASS unit/6 parseHours шесть значений
+PASS unit/7 parseHours ведущий ноль
+PASS unit/7b parseHours пробел после ;
+PASS unit/7c parseHours дробное
+PASS unit/7d parseHours отрицательное
+PASS unit/7e parseHours переполнение int
+PASS unit/7f parseHours null
+PASS unit/8 total типовое
+PASS unit/9 total нижняя граница
+PASS unit/10 total верхняя граница
+PASS unit/11 average типовое
+PASS unit/12 average целое
+PASS unit/13 average дробное
+PASS unit/14 overtimeDays нет переработки
+PASS unit/15 overtimeDays два дня
+PASS unit/16 overtimeDays граница 8
+PASS unit/17 weeklyOvertime сумма 40
+PASS unit/18 weeklyOvertime сумма 50
+PASS unit/19 weeklyOvertime сумма меньше 40
+PASS unit/20 total(null)
+PASS unit/21 average длина 4
+PASS unit/22 overtimeDays(null)
+PASS unit/23 weeklyOvertime длина 6
+PASS var13-A/1 завершающая ; допускается
+PASS var13-A/2 начальная ; допускается
+PASS var13-A/3 пустое в середине по-прежнему ошибка
+PASS var13-A/4 после обрезки четыре значения
+PASS var13-B/1 min среди ненулевых
+PASS var13-B/2 все нули
+PASS var13-B/3 все равны
+PASS var13-B/4 один день
+PASS data/1
+PASS data/2
+PASS data/3
+PASS data/4
+PASS data/5
+PASS data/6
+PASS data/7
+PASS data/8
+PASS data/9
+PASS data/10
+PASS data/11
+PASS data/12
+PASS data/13
+PASS data/14
+PASS data/15
+PASS data/16
+PASS data/17
+PASS data/18
+PASS data/19
+PASS data/20
+Data-driven: 20/20 passed
+Итого: 56/56 проверок пройдено

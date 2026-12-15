@@ -1,0 +1,49 @@
+PASS пустой id
+PASS нет даты
+PASS даты наоборот
+PASS один день
+PASS 35 дней
+PASS 36 дней
+PASS нет причины
+PASS 9 символов с пробелами по краям
+PASS ошибка не меняет заявку
+PASS 10 символов
+PASS в последний день
+PASS на следующий день
+PASS DRAFT → submit
+PASS DRAFT → approve запрещено
+PASS DRAFT → reject запрещено
+PASS DRAFT → cancel
+PASS DRAFT → complete запрещено
+PASS SUBMITTED → submit запрещено
+PASS SUBMITTED → approve
+PASS SUBMITTED → reject
+PASS SUBMITTED → cancel
+PASS SUBMITTED → complete запрещено
+PASS APPROVED → submit запрещено
+PASS APPROVED → approve запрещено
+PASS APPROVED → reject запрещено
+PASS APPROVED → cancel
+PASS APPROVED → complete
+PASS REJECTED → submit запрещено
+PASS REJECTED → approve запрещено
+PASS REJECTED → reject запрещено
+PASS REJECTED → cancel запрещено
+PASS REJECTED → complete запрещено
+PASS CANCELLED → submit запрещено
+PASS CANCELLED → approve запрещено
+PASS CANCELLED → reject запрещено
+PASS CANCELLED → cancel запрещено
+PASS CANCELLED → complete запрещено
+PASS COMPLETED → submit запрещено
+PASS COMPLETED → approve запрещено
+PASS COMPLETED → reject запрещено
+PASS COMPLETED → cancel запрещено
+PASS COMPLETED → complete запрещено
+PASS ошибочная дата
+PASS неизвестная команда
+PASS нет лишних черновиков
+PASS повторный id
+PASS смена дат
+PASS цепочка CSV
+Итого пройдено 48

@@ -1,0 +1,16 @@
+digraph G {
+graph [bgcolor="white", pad=0.15, nodesep=0.28, ranksep=0.45, fontname="Arial", outputorder="edgesfirst"];
+node [fontname="Arial",fontsize=13,margin="0.18,0.10", shape=box,style="rounded,filled",fillcolor="#EFF5FB",color="#6887AB",fontcolor="#142F4B",penwidth=1.2];
+edge [fontname="Arial",fontsize=11,color="#486681",fontcolor="#365C78",arrowsize=0.7];
+Category [shape=plain,style="",label=<<TABLE BORDER="0" CELLBORDER="1" COLOR="#7B97B4" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#E3EDF8"><B>Category</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">COMPUTER<BR ALIGN="LEFT"/>DISPLAY<BR ALIGN="LEFT"/>PERIPHERAL<BR ALIGN="LEFT"/>NETWORK</TD></TR></TABLE>>];
+MovementType [shape=plain,style="",label=<<TABLE BORDER="0" CELLBORDER="1" COLOR="#7B97B4" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#E3EDF8"><B>MovementType</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">RECEIVE<BR ALIGN="LEFT"/>ISSUE</TD></TR></TABLE>>];
+SelfCheck [shape=plain,style="",label=<<TABLE BORDER="0" CELLBORDER="1" COLOR="#7B97B4" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#E3EDF8"><B>SelfCheck</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">main()<BR ALIGN="LEFT"/>test()<BR ALIGN="LEFT"/>data()</TD></TR></TABLE>>];
+StockItem [shape=plain,style="",label=<<TABLE BORDER="0" CELLBORDER="1" COLOR="#7B97B4" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#E3EDF8"><B>StockItem</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">name<BR ALIGN="LEFT"/>category<BR ALIGN="LEFT"/>quantity</TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">increase()<BR ALIGN="LEFT"/>decrease()<BR ALIGN="LEFT"/>getCode()<BR ALIGN="LEFT"/>getName()<BR ALIGN="LEFT"/>getCategory()<BR ALIGN="LEFT"/>getQuantity()</TD></TR></TABLE>>];
+StockMovement [shape=plain,style="",label=<<TABLE BORDER="0" CELLBORDER="1" COLOR="#7B97B4" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#E3EDF8"><B>StockMovement</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">itemCode<BR ALIGN="LEFT"/>type<BR ALIGN="LEFT"/>quantity</TD></TR></TABLE>>];
+Warehouse [shape=plain,style="",label=<<TABLE BORDER="0" CELLBORDER="1" COLOR="#7B97B4" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#DDF5EF"><B>Warehouse</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">items<BR ALIGN="LEFT"/>movements</TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">addItem()<BR ALIGN="LEFT"/>receive()<BR ALIGN="LEFT"/>issue()<BR ALIGN="LEFT"/>findByCategory()<BR ALIGN="LEFT"/>totalsByCategory()<BR ALIGN="LEFT"/>addLargeMovements()</TD></TR></TABLE>>];
+Warehouse -> StockItem [style=dashed,arrowhead=vee];
+StockItem -> Category [arrowhead=vee];
+Warehouse -> StockMovement [dir=both,arrowtail=diamond,arrowhead=none];
+StockMovement -> MovementType [arrowhead=vee];
+SelfCheck -> Warehouse [style=dashed,arrowhead=vee];
+}

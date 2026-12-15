@@ -1,0 +1,22 @@
+digraph G {
+graph [bgcolor="white", pad=0.15, nodesep=0.28, ranksep=0.28, fontname="Arial", outputorder="edgesfirst"];
+node [fontname="Arial",fontsize=13,margin="0.18,0.10", shape=box,style="rounded,filled",fillcolor="#EFF5FB",color="#6887AB",fontcolor="#142F4B",penwidth=1.2];
+edge [fontname="Arial",fontsize=11,color="#486681",fontcolor="#365C78",arrowsize=0.7];
+a0 [label="Принять уведомление",fillcolor="#DDF5EF",color="#248276"];
+a1 [label="Тип и текст заданы?", shape=diamond,style=filled,fillcolor="#FFF4D8",color="#B4822B",margin="0.06,0.03"];
+a2 [label="Вернуть ошибку ввода",fillcolor="#FFF1E9",color="#B97052"];
+a3 [label="Запросить канал у фабрики"];
+a4 [label="Проверить адрес в supports"];
+a5 [label="Адресат допустим?", shape=diamond,style=filled,fillcolor="#FFF4D8",color="#B4822B",margin="0.06,0.03"];
+a6 [label="Вызвать send и вернуть\nрезультат",fillcolor="#DDF5EF",color="#248276"];
+a7 [label="Вернуть invalid recipient",fillcolor="#FFF1E9",color="#B97052"];
+a0 -> a1;
+ a1 -> a2 [label="нет"];
+ a1 -> a3 [label="да"];
+ a3 -> a4;
+ a4 -> a5;
+ a5 -> a6 [label="да"];
+ a5 -> a7 [label="нет"];
+ {rank=same; a2; a3;}
+ {rank=same; a6; a7;}
+ }

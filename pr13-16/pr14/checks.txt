@@ -1,0 +1,30 @@
+PASS 79.99
+PASS 80.00
+PASS KPI 0
+PASS KPI 100
+PASS рейтинг 5
+PASS стаж 6
+PASS стаж 5
+PASS композиция
+PASS оклад
+PASS KPI ниже 0
+PASS KPI выше 100
+PASS низкий рейтинг
+PASS высокий рейтинг
+PASS стаж
+PASS нулевой оклад
+PASS рейтинг 1
+PASS NaN
+PASS бесконечность
+PASS перед лимитом
+PASS на лимите
+PASS выше лимита
+PASS 5 + 5 + 2
+PASS 15 + 5 + 2
+PASS data/2 5000.0
+PASS data/3 15000.0
+PASS data/4 22000.0
+PASS data/5 ERROR:IAE
+PASS data/6 50000.0
+PASS data/7 ERROR:IAE
+Пройдено проверок: 29

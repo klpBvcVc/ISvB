@@ -1,0 +1,10 @@
+digraph G {
+graph [bgcolor="white", pad=0.15, nodesep=0.28, ranksep=0.45, fontname="Arial", outputorder="edgesfirst"];
+node [fontname="Arial",fontsize=13,margin="0.18,0.10", shape=box,style="rounded,filled",fillcolor="#EFF5FB",color="#6887AB",fontcolor="#142F4B",penwidth=1.2];
+edge [fontname="Arial",fontsize=11,color="#486681",fontcolor="#365C78",arrowsize=0.7];
+Sale [shape=plain,style="",label=<<TABLE BORDER="0" CELLBORDER="1" COLOR="#7B97B4" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#E3EDF8"><B>Sale</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">id<BR ALIGN="LEFT"/>manager<BR ALIGN="LEFT"/>region<BR ALIGN="LEFT"/>amount</TD></TR></TABLE>>];
+SalesAnalyticsService [shape=plain,style="",label=<<TABLE BORDER="0" CELLBORDER="1" COLOR="#7B97B4" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#DDF5EF"><B>SalesAnalyticsService</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">ORDER</TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">topSales()<BR ALIGN="LEFT"/>maxSale()<BR ALIGN="LEFT"/>averageByRegion()<BR ALIGN="LEFT"/>totalsByManager()<BR ALIGN="LEFT"/>salesInAmountRange()</TD></TR></TABLE>>];
+SelfCheck [shape=plain,style="",label=<<TABLE BORDER="0" CELLBORDER="1" COLOR="#7B97B4" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#E3EDF8"><B>SelfCheck</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">main()<BR ALIGN="LEFT"/>test()<BR ALIGN="LEFT"/>data()</TD></TR></TABLE>>];
+SelfCheck -> SalesAnalyticsService [style=dashed,arrowhead=vee];
+SalesAnalyticsService -> Sale [style=dashed,arrowhead=vee];
+}

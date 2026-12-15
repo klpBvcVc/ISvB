@@ -1,0 +1,13 @@
+digraph G {
+graph [bgcolor="white", pad=0.15, nodesep=0.28, ranksep=0.45, fontname="Arial", outputorder="edgesfirst"];
+node [fontname="Arial",fontsize=13,margin="0.18,0.10", shape=box,style="rounded,filled",fillcolor="#EFF5FB",color="#6887AB",fontcolor="#142F4B",penwidth=1.2];
+edge [fontname="Arial",fontsize=11,color="#486681",fontcolor="#365C78",arrowsize=0.7];
+Booking [shape=plain,style="",label=<<TABLE BORDER="0" CELLBORDER="1" COLOR="#7B97B4" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#E3EDF8"><B>Booking</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">id<BR ALIGN="LEFT"/>roomId<BR ALIGN="LEFT"/>start<BR ALIGN="LEFT"/>end</TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">duration()</TD></TR></TABLE>>];
+BookingRepository [shape=plain,style="",label=<<TABLE BORDER="0" CELLBORDER="1" COLOR="#7B97B4" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#E3EDF8"><B>BookingRepository</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">data</TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">save()<BR ALIGN="LEFT"/>findByRoom()</TD></TR></TABLE>>];
+BookingService [shape=plain,style="",label=<<TABLE BORDER="0" CELLBORDER="1" COLOR="#7B97B4" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#DDF5EF"><B>BookingService</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">repo<BR ALIGN="LEFT"/>BUFFER</TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">book()<BR ALIGN="LEFT"/>isAvailable()<BR ALIGN="LEFT"/>overlaps()<BR ALIGN="LEFT"/>addLongestBooking()</TD></TR></TABLE>>];
+SelfCheck [shape=plain,style="",label=<<TABLE BORDER="0" CELLBORDER="1" COLOR="#7B97B4" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#E3EDF8"><B>SelfCheck</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">main()<BR ALIGN="LEFT"/>test()<BR ALIGN="LEFT"/>data()</TD></TR></TABLE>>];
+SelfCheck -> BookingService [style=dashed,arrowhead=vee];
+BookingService -> BookingRepository [style=dashed,arrowhead=vee];
+BookingRepository -> Booking [arrowhead=vee];
+BookingService -> Booking [arrowhead=vee];
+}

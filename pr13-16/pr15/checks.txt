@@ -1,0 +1,32 @@
+PASS поля
+PASS почта
+PASS без @
+PASS отправка email
+PASS телефон
+PASS без плюса
+PASS отправка SMS
+PASS внутренний
+PASS пустой адресат
+PASS фабрика email
+PASS фабрика sms
+PASS фабрика internal
+PASS сервис
+PASS отказ SMS
+PASS отказ internal
+PASS нет канала
+PASS нет текста
+PASS подмена фабрики
+PASS ab
+PASS abc
+PASS длина 3
+PASS нет разделителя
+PASS короткий адрес
+PASS буква в телефоне
+PASS data/2 email
+PASS data/3 sms
+PASS data/4 internal
+PASS data/5 invalid recipient
+PASS data/6 email
+PASS data/7 invalid recipient
+PASS data/8 empty message
+Пройдено проверок: 31

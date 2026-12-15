@@ -1,0 +1,22 @@
+digraph G {
+graph [bgcolor="white", pad=0.15, nodesep=0.28, ranksep=0.28, fontname="Arial", outputorder="edgesfirst"];
+node [fontname="Arial",fontsize=13,margin="0.18,0.10", shape=box,style="rounded,filled",fillcolor="#EFF5FB",color="#6887AB",fontcolor="#142F4B",penwidth=1.2];
+edge [fontname="Arial",fontsize=11,color="#486681",fontcolor="#365C78",arrowsize=0.7];
+a0 [label="Создать пул и передать\nзадачи",fillcolor="#DDF5EF",color="#248276"];
+a1 [label="Есть очередной Future?", shape=diamond,style=filled,fillcolor="#FFF4D8",color="#B4822B",margin="0.06,0.03"];
+a2 [label="Закрыть пул и вернуть\nсводку",fillcolor="#FFF1E9",color="#B97052"];
+a3 [label="Получить результат через\nget"];
+a4 [label="Определить исход задачи"];
+a5 [label="Документ обработан?", shape=diamond,style=filled,fillcolor="#FFF4D8",color="#B4822B",margin="0.06,0.03"];
+a6 [label="Учесть успех и продолжить",fillcolor="#DDF5EF",color="#248276"];
+a7 [label="Записать категорию и\nпродолжить",fillcolor="#FFF1E9",color="#B97052"];
+a0 -> a1;
+ a1 -> a2 [label="нет"];
+ a1 -> a3 [label="да"];
+ a3 -> a4;
+ a4 -> a5;
+ a5 -> a6 [label="да"];
+ a5 -> a7 [label="нет"];
+ {rank=same; a2; a3;}
+ {rank=same; a6; a7;}
+ a6 -> a1 [constraint=false];a7 -> a1 [constraint=false];}

@@ -1,3 +1,6 @@
 package ru.edu.pr04;
 
-public enum OrderStatus { DRAFT, CONFIRMED }
+public enum OrderStatus {
+  DRAFT,
+  CONFIRMED
+}

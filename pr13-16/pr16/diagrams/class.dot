@@ -1,0 +1,16 @@
+digraph G {
+graph [bgcolor="white", pad=0.15, nodesep=0.28, ranksep=0.45, fontname="Arial", outputorder="edgesfirst"];
+node [fontname="Arial",fontsize=13,margin="0.18,0.10", shape=box,style="rounded,filled",fillcolor="#EFF5FB",color="#6887AB",fontcolor="#142F4B",penwidth=1.2];
+edge [fontname="Arial",fontsize=11,color="#486681",fontcolor="#365C78",arrowsize=0.7];
+BatchProcessor [shape=plain,style="",label=<<TABLE BORDER="0" CELLBORDER="1" COLOR="#7B97B4" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#DDF5EF"><B>BatchProcessor</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">processor<BR ALIGN="LEFT"/>shutdown</TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">boundedSize()<BR ALIGN="LEFT"/>isShutdown()<BR ALIGN="LEFT"/>processAll()</TD></TR></TABLE>>];
+BatchResult [shape=plain,style="",label=<<TABLE BORDER="0" CELLBORDER="1" COLOR="#7B97B4" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#E3EDF8"><B>BatchResult</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">success<BR ALIGN="LEFT"/>errors<BR ALIGN="LEFT"/>categories</TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">registerSuccess()<BR ALIGN="LEFT"/>registerError()<BR ALIGN="LEFT"/>categories()</TD></TR></TABLE>>];
+Document [shape=plain,style="",label=<<TABLE BORDER="0" CELLBORDER="1" COLOR="#7B97B4" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#E3EDF8"><B>Document</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">id<BR ALIGN="LEFT"/>sizeKb<BR ALIGN="LEFT"/>type</TD></TR></TABLE>>];
+DocumentProcessor [shape=plain,style="",label=<<TABLE BORDER="0" CELLBORDER="1" COLOR="#7B97B4" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#DDF5EF"><B>DocumentProcessor</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">process()</TD></TR></TABLE>>];
+ProcessingResult [shape=plain,style="",label=<<TABLE BORDER="0" CELLBORDER="1" COLOR="#7B97B4" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#E3EDF8"><B>ProcessingResult</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">documentId<BR ALIGN="LEFT"/>checksum</TD></TR></TABLE>>];
+SelfCheck [shape=plain,style="",label=<<TABLE BORDER="0" CELLBORDER="1" COLOR="#7B97B4" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#E3EDF8"><B>SelfCheck</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">main()<BR ALIGN="LEFT"/>test()<BR ALIGN="LEFT"/>data()<BR ALIGN="LEFT"/>addErrorByCategory()</TD></TR></TABLE>>];
+SelfCheck -> BatchProcessor [style=dashed,arrowhead=vee];
+BatchProcessor -> DocumentProcessor [style=dashed,arrowhead=vee];
+BatchProcessor -> BatchResult [style=dashed,arrowhead=vee];
+DocumentProcessor -> Document [style=dashed,arrowhead=vee];
+DocumentProcessor -> ProcessingResult [style=dashed,arrowhead=vee];
+}

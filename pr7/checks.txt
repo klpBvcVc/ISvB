@@ -1,27 +1,36 @@
-PASS цена товара
+PASS цена
+PASS id null
 PASS пустой id
-PASS нет названия
-PASS цена 0
-PASS цена NaN
+PASS нет имени
+PASS нулевая цена
+PASS отрицательная цена
 PASS нет сотрудника
-PASS пустой заказ
-PASS нулевое количество
+PASS строка
+PASS 0 штук
 PASS 101 штука
-PASS новая строка из 100 штук
-PASS удаление по id
-PASS повторное удаление
-PASS одна штука
-PASS 1 + 34 в одной строке
-PASS 35 + 1
-PASS смена цены
-PASS отрицательная добавка
-PASS при ошибке сумма прежняя
-PASS неверное число
-PASS дробная цена
+PASS 1 штука
+PASS 100 штук
+PASS 2 + 3
+PASS пустой заказ
+PASS объединение
+PASS два кода
+PASS сумма
+PASS удаление
 PASS подтверждение
-PASS список нельзя очистить
-PASS изменение копии не меняет заказ
-PASS добавление после confirm
+PASS после confirm
 PASS удаление после confirm
-PASS повторное подтверждение
-Итого пройдено 26
+PASS повтор confirm
+PASS копия
+PASS защита списка
+PASS ровно 100000
+PASS выше 100000
+PASS значение порога
+PASS сравнение с порогом
+PASS подтверждение после слияния
+PASS data/2 OK:qty=2
+PASS data/3 OK:qty=3
+PASS data/4 ERROR:IAE
+PASS data/5 ERROR:IAE
+PASS data/6 OK:qty=3
+PASS data/7 ERROR:ISE
+Пройдено проверок: 35

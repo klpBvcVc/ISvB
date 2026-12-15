@@ -1,0 +1,18 @@
+digraph G {
+graph [bgcolor="white", pad=0.15, nodesep=0.28, ranksep=0.45, fontname="Arial", outputorder="edgesfirst"];
+node [fontname="Arial",fontsize=13,margin="0.18,0.10", shape=box,style="rounded,filled",fillcolor="#EFF5FB",color="#6887AB",fontcolor="#142F4B",penwidth=1.2];
+edge [fontname="Arial",fontsize=11,color="#486681",fontcolor="#365C78",arrowsize=0.7];
+Employee [shape=plain,style="",label=<<TABLE BORDER="0" CELLBORDER="1" COLOR="#7B97B4" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#E3EDF8"><B>Employee</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">id<BR ALIGN="LEFT"/>fullName</TD></TR></TABLE>>];
+Order [shape=plain,style="",label=<<TABLE BORDER="0" CELLBORDER="1" COLOR="#7B97B4" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#DDF5EF"><B>Order</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">employee<BR ALIGN="LEFT"/>items<BR ALIGN="LEFT"/>status</TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">addProduct()<BR ALIGN="LEFT"/>removeProduct()<BR ALIGN="LEFT"/>total()<BR ALIGN="LEFT"/>confirm()<BR ALIGN="LEFT"/>addAutoConfirmThreshold()</TD></TR></TABLE>>];
+OrderItem [shape=plain,style="",label=<<TABLE BORDER="0" CELLBORDER="1" COLOR="#7B97B4" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#E3EDF8"><B>OrderItem</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">product<BR ALIGN="LEFT"/>quantity</TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">setQuantity()<BR ALIGN="LEFT"/>increase()<BR ALIGN="LEFT"/>getProduct()<BR ALIGN="LEFT"/>getQuantity()<BR ALIGN="LEFT"/>cost()<BR ALIGN="LEFT"/>getLineTotal()</TD></TR></TABLE>>];
+OrderService [shape=plain,style="",label=<<TABLE BORDER="0" CELLBORDER="1" COLOR="#7B97B4" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#DDF5EF"><B>OrderService</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">createOrder()<BR ALIGN="LEFT"/>addRow()<BR ALIGN="LEFT"/>main()</TD></TR></TABLE>>];
+OrderStatus [shape=plain,style="",label=<<TABLE BORDER="0" CELLBORDER="1" COLOR="#7B97B4" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#E3EDF8"><B>OrderStatus</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">DRAFT<BR ALIGN="LEFT"/>CONFIRMED</TD></TR></TABLE>>];
+Product [shape=plain,style="",label=<<TABLE BORDER="0" CELLBORDER="1" COLOR="#7B97B4" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#E3EDF8"><B>Product</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">id<BR ALIGN="LEFT"/>name<BR ALIGN="LEFT"/>price</TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">getId()<BR ALIGN="LEFT"/>getName()<BR ALIGN="LEFT"/>getPrice()</TD></TR></TABLE>>];
+SelfCheck [shape=plain,style="",label=<<TABLE BORDER="0" CELLBORDER="1" COLOR="#7B97B4" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#E3EDF8"><B>SelfCheck</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">main()<BR ALIGN="LEFT"/>test()<BR ALIGN="LEFT"/>data()</TD></TR></TABLE>>];
+OrderService -> Order [style=dashed,arrowhead=vee];
+Order -> Employee [arrowhead=vee];
+Order -> OrderStatus [arrowhead=vee];
+Order -> OrderItem [dir=both,arrowtail=diamond,arrowhead=none];
+OrderItem -> Product [arrowhead=vee];
+SelfCheck -> OrderService [style=dashed,arrowhead=vee];
+}

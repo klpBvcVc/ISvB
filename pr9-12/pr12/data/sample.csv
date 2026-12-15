@@ -1,0 +1,8 @@
+id;manager;region;amount;expected
+S1;Ivanov;Moscow;150000;LARGE
+S2;Petrova;SPb;92000;SMALL
+S3;Ivanov;Moscow;240000;LARGE
+S4;Lee;Kazan;45000;SMALL
+S5;Lee;Kazan;149999.99;SMALL
+S6;Kim;SPb;150000;LARGE
+S7;Kim;SPb;invalid;ERROR:IAE

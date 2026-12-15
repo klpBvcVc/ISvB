@@ -1,0 +1,33 @@
+PASS начальный остаток
+PASS отрицательный остаток
+PASS пустой код
+PASS приход
+PASS нулевой приход
+PASS расход
+PASS перерасход
+PASS карточка
+PASS дубль
+PASS null
+PASS журнал прихода
+PASS журнал выдачи
+PASS нет товара
+PASS выдача неизвестного
+PASS недостаточно
+PASS ошибка без записи
+PASS копия
+PASS нет категории
+PASS сводка
+PASS партия 1000
+PASS приход 1001
+PASS выдача 1001
+PASS выдача 1000
+PASS 100 не крупная
+PASS 101 крупная
+PASS data/2 OK:qty=12
+PASS data/3 OK:qty=7
+PASS data/4 OK:qty=20
+PASS data/5 ERROR:IAE
+PASS data/6 ERROR:IAE
+PASS data/7 OK:qty=0
+PASS data/8 ERROR:IAE
+Пройдено проверок: 32

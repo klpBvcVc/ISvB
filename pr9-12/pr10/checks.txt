@@ -1,0 +1,33 @@
+PASS самовывоз доступен
+PASS самовывоз бесплатен
+PASS обычная 15 кг
+PASS чужой тип
+PASS 25 кг
+PASS 12 км
+PASS минимум
+PASS экспресс 5 кг
+PASS экспресс 15 кг
+PASS экспресс 5 км
+PASS экспресс 20 км
+PASS фабрика STANDARD
+PASS фабрика EXPRESS
+PASS фабрика PICKUP
+PASS сервис
+PASS перевес
+PASS сервис PICKUP
+PASS сервис EXPRESS
+PASS 10 кг
+PASS 20 кг
+PASS нет процента заказа
+PASS выше минимума
+PASS пустой список
+PASS километраж
+PASS data/2 OK:cost=600.0
+PASS data/3 OK:cost=800.0
+PASS data/4 OK:cost=0.0
+PASS data/5 OK:cost=500.0
+PASS data/6 OK:cost=1600.0
+PASS data/7 ERROR:IAE
+PASS data/8 OK:cost=880.0
+PASS data/9 ERROR:IAE
+Пройдено проверок: 32

@@ -1,5 +1,7 @@
-productId;name;price;quantity
-M01;Monitor 27;32990;2
-K01;Keyboard;4490;3
-M01;Monitor 27;32990;1
-X01;Broken;-100;1
+productId;name;price;quantity;expected
+M01;Monitor 27;32990;2;OK:qty=2
+K01;Keyboard;4490;3;OK:qty=3
+X01;Broken;-100;1;ERROR:IAE
+X02;Cable;120;0;ERROR:IAE
+M01;Monitor 27;32990;1;OK:qty=3
+M02;Mouse;1000;1;ERROR:ISE

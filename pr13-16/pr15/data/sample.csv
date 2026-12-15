@@ -1,0 +1,8 @@
+type;recipient;message;expected
+EMAIL;user@example.com;Meeting moved;email
+SMS;+79990000000;Code 1234;sms
+INTERNAL;u-100;Task updated;internal
+EMAIL;ab@example.com;Short;invalid recipient
+EMAIL;abc@example.com;OK;email
+SMS;000;Fail;invalid recipient
+INTERNAL;u-6;;empty message

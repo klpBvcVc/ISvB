@@ -1,0 +1,31 @@
+PASS первые три
+PASS нет продаж
+PASS все ниже порога
+PASS лимит 2
+PASS список прежний
+PASS максимум
+PASS нет максимума
+PASS единственная
+PASS агрегация
+PASS пустая сводка
+PASS один менеджер
+PASS среднее
+PASS нет региона
+PASS нет данных
+PASS первый максимум
+PASS имя при равенстве
+PASS независимая выборка
+PASS нулевой лимит
+PASS включая 150000
+PASS ниже границы
+PASS диапазон
+PASS равные границы
+PASS промежуток без сделок
+PASS data/2 LARGE
+PASS data/3 SMALL
+PASS data/4 LARGE
+PASS data/5 SMALL
+PASS data/6 SMALL
+PASS data/7 LARGE
+PASS data/8 ERROR:IAE
+Пройдено проверок: 30

@@ -1,0 +1,8 @@
+code;name;category;quantity;expected
+NB-01;Notebook;COMPUTER;12;OK:qty=12
+MN-01;Monitor;DISPLAY;7;OK:qty=7
+KB-01;Keyboard;PERIPHERAL;20;OK:qty=20
+XX-01;Unknown;UNKNOWN;5;ERROR:IAE
+NB-01;Copy;COMPUTER;0;ERROR:IAE
+SW-01;Switch;NETWORK;0;OK:qty=0
+SW-02;Switch;NETWORK;-1;ERROR:IAE

@@ -1,0 +1,23 @@
+digraph G {
+graph [bgcolor="white", pad=0.15, nodesep=0.28, ranksep=0.45, fontname="Arial", outputorder="edgesfirst"];
+node [fontname="Arial",fontsize=13,margin="0.18,0.10", shape=box,style="rounded,filled",fillcolor="#EFF5FB",color="#6887AB",fontcolor="#142F4B",penwidth=1.2];
+edge [fontname="Arial",fontsize=11,color="#486681",fontcolor="#365C78",arrowsize=0.7];
+Client [shape=plain,style="",label=<<TABLE BORDER="0" CELLBORDER="1" COLOR="#7B97B4" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#E3EDF8"><B>Client</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">inn<BR ALIGN="LEFT"/>name<BR ALIGN="LEFT"/>email</TD></TR></TABLE>>];
+ClientCsvParser [shape=plain,style="",label=<<TABLE BORDER="0" CELLBORDER="1" COLOR="#7B97B4" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#E3EDF8"><B>ClientCsvParser</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">parse()</TD></TR></TABLE>>];
+ClientDraft [shape=plain,style="",label=<<TABLE BORDER="0" CELLBORDER="1" COLOR="#7B97B4" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#E3EDF8"><B>ClientDraft</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">inn<BR ALIGN="LEFT"/>name<BR ALIGN="LEFT"/>email</TD></TR></TABLE>>];
+ClientImporter [shape=plain,style="",label=<<TABLE BORDER="0" CELLBORDER="1" COLOR="#7B97B4" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#DDF5EF"><B>ClientImporter</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">repository<BR ALIGN="LEFT"/>validator<BR ALIGN="LEFT"/>parser</TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">importFromFile()<BR ALIGN="LEFT"/>importFile()</TD></TR></TABLE>>];
+ClientRepository [shape=plain,style="",label=<<TABLE BORDER="0" CELLBORDER="1" COLOR="#7B97B4" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#E3EDF8"><B>ClientRepository</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">data</TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">save()<BR ALIGN="LEFT"/>findByInn()</TD></TR></TABLE>>];
+ClientValidator [shape=plain,style="",label=<<TABLE BORDER="0" CELLBORDER="1" COLOR="#7B97B4" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#E3EDF8"><B>ClientValidator</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">addNameLettersOnly()<BR ALIGN="LEFT"/>validate()<BR ALIGN="LEFT"/>requireValid()</TD></TR></TABLE>>];
+ImportError [shape=plain,style="",label=<<TABLE BORDER="0" CELLBORDER="1" COLOR="#7B97B4" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#E3EDF8"><B>ImportError</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">lineNumber<BR ALIGN="LEFT"/>message</TD></TR></TABLE>>];
+ImportResult [shape=plain,style="",label=<<TABLE BORDER="0" CELLBORDER="1" COLOR="#7B97B4" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#E3EDF8"><B>ImportResult</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">accepted<BR ALIGN="LEFT"/>errors</TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">addAccepted()<BR ALIGN="LEFT"/>addError()<BR ALIGN="LEFT"/>accepted()<BR ALIGN="LEFT"/>rejected()<BR ALIGN="LEFT"/>errors()</TD></TR></TABLE>>];
+SelfCheck [shape=plain,style="",label=<<TABLE BORDER="0" CELLBORDER="1" COLOR="#7B97B4" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#E3EDF8"><B>SelfCheck</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">main()<BR ALIGN="LEFT"/>test()<BR ALIGN="LEFT"/>data()</TD></TR></TABLE>>];
+ClientImporter -> ClientCsvParser [style=dashed,arrowhead=vee];
+ClientCsvParser -> ClientDraft [style=dashed,arrowhead=vee];
+ClientImporter -> ClientValidator [style=dashed,arrowhead=vee];
+ClientValidator -> Client [style=dashed,arrowhead=vee];
+ClientImporter -> ClientRepository [style=dashed,arrowhead=vee];
+ClientRepository -> Client [style=dashed,arrowhead=vee];
+ClientImporter -> ImportResult [style=dashed,arrowhead=vee];
+ImportResult -> ImportError [style=dashed,arrowhead=vee];
+SelfCheck -> ClientImporter [style=dashed,arrowhead=vee];
+}

@@ -1,0 +1,33 @@
+PASS длительность
+PASS поля
+PASS отдельно
+PASS частичное
+PASS касание
+PASS вложение
+PASS комната свободна
+PASS запись
+PASS комната занята
+PASS поиск только читает
+PASS конец равен началу
+PASS 14 минут
+PASS 9 часов
+PASS 15 минут
+PASS 8 часов
+PASS прошлое
+PASS пересечение
+PASS касание с буфером
+PASS зазор 5
+PASS зазор до брони 9
+PASS зазор 10
+PASS до начала 10
+PASS равные длительности
+PASS нет броней
+PASS через полночь
+PASS data/2 OK
+PASS data/3 ERROR:IAE
+PASS data/4 ERROR:IAE
+PASS data/5 ERROR:IAE
+PASS data/6 OK
+PASS data/7 ERROR:IAE
+PASS data/8 OK
+Пройдено проверок: 32
